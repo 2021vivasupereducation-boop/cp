@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>承品游戏王</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <section class="login-screen" id="loginScreen">
+      <form class="login-card panel" id="loginForm">
+        <div class="login-brand">
+          <span>承品游戏王</span>
+          <b>Sejarah Pet Battle</b>
+        </div>
+        <h1>登入游戏</h1>
+        <label for="playerName">名字</label>
+        <input id="playerName" name="playerName" type="text" placeholder="例: Aiman Hakimi" autocomplete="name" required />
+        <label for="playerPhone">电话号码</label>
+        <input id="playerPhone" name="playerPhone" type="tel" placeholder="例: 0123456789" inputmode="tel" autocomplete="tel" required />
+        <label for="playerForm">Form</label>
+        <select id="playerForm" name="playerForm" required>
+          <option value="F1">Form 1</option>
+          <option value="F2">Form 2</option>
+          <option value="F3">Form 3</option>
+          <option value="F4">Form 4</option>
+          <option value="F5">Form 5</option>
+        </select>
+        <button class="login-btn" type="submit">Masuk Game <span>▶</span></button>
+        <p id="loginError" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <main class="game-shell locked" id="gameShell">
+      <header class="topbar">
+        <section class="profile-card panel">
+          <div class="avatar" id="profileAvatar">AH</div>
+          <div>
+            <strong id="profileName">Aiman Hakimi</strong>
+            <span id="profileForm">Form 1 Bestari</span>
+            <div class="level-row">
+              <b>Level 5</b>
+              <div class="mini-bar"><i style="width: 62%"></i></div>
+              <small>620 / 900 XP</small>
+            </div>
+          </div>
+        </section>
+
+        <h1 class="logo-title">承品游戏王</h1>
+
+        <nav class="top-actions">
+          <button class="coin-box" id="coinBtn" type="button">
+            <span class="coin">₵</span>
+            <span><small>Coins</small><b id="coins">1,250</b></span>
+            <i>+</i>
+          </button>
+          <button type="button" title="Misi Harian">🎁<span>Misi Harian</span></button>
+          <button type="button" title="Ganjaran">🗓️<span>Ganjaran</span></button>
+          <button type="button" title="Tetapan">⚙️<span>Tetapan</span></button>
+        </nav>
+      </header>
+
+      <section class="dashboard">
+        <aside class="left-column">
+          <div class="panel selector-panel">
+            <label for="formSelect">PILIH FORM</label>
+            <select id="formSelect">
+              <option value="F1">Form 1</option>
+              <option value="F2">Form 2</option>
+              <option value="F3">Form 3</option>
+              <option value="F4">Form 4</option>
+              <option value="F5">Form 5</option>
+            </select>
+            <label for="chapter" class="chapter-label">PILIH BAB <small id="chapterScope">(KSSM SEJARAH FORM 1)</small></label>
+            <select id="chapter">
+              <option>Bab 1: Mengenali Sejarah</option>
+              <option selected>Bab 2: Zaman Prasejarah</option>
+              <option>Bab 3: Zaman Air Batu</option>
+              <option>Bab 4: Tamadun Dunia</option>
+            </select>
+            <h2>PILIH MOD PERMAINAN</h2>
+            <div class="mode-grid" id="modeGrid">
+              <button class="mode-card active" data-mode="Classic Quiz" type="button">
+                <span>⚔️</span><b>Classic Quiz</b><small>Jawab soalan & kumpul mata</small>
+              </button>
+              <button class="mode-card" data-mode="Time Attack" type="button">
+                <span>⏱️</span><b>Time Attack</b><small>Cepat & tepat dapat skor tinggi</small>
+              </button>
+              <button class="mode-card" data-mode="Survival" type="button">
+                <span>🛡️</span><b>Survival</b><small>Terus jawab jangan kalah</small>
+              </button>
+              <button class="mode-card" data-mode="Boss Challenge" type="button">
+                <span>👑</span><b>Boss Challenge</b><small>Takluk cabaran dapat ganjaran</small>
+              </button>
+            </div>
+            <button class="start-btn" id="startBtn" type="button">Start Mission <span>▶</span></button>
+          </div>
+
+          <div class="panel shop-panel">
+            <h2>🎁 PET FOOD SHOP</h2>
+            <button class="shop-item" data-cost="50" data-item="Daging Premium" type="button"><span>🥩 Daging Premium<br /><small>+20 HP</small></span><b>₵ 50</b></button>
+            <button class="shop-item" data-cost="30" data-item="Buah Tenaga" type="button"><span>🍎 Buah Tenaga<br /><small>+15 XP</small></span><b>₵ 30</b></button>
+            <button class="shop-item" data-cost="40" data-item="Ramuan Latihan" type="button"><span>🧪 Ramuan Latihan<br /><small>+10 Attack</small></span><b>₵ 40</b></button>
+            <button class="shop-more" type="button">Shop Lain <span>🛒</span></button>
+          </div>
+        </aside>
+
+        <section class="guardian-panel panel">
+          <div class="guardian-copy">
+            <small>CURRENT GUARDIAN</small>
+            <h2 id="guardianName">Naga Zamrud</h2>
+            <span class="rarity">Legendary</span>
+            <p>Pelindung tamadun ilmu, bijaksana dan berani.</p>
+          </div>
+          <img class="guardian-art" src="assets/naga-zamrud.png" alt="Naga Zamrud guardian" />
+          <div class="stats-card">
+            <p><span>⚔️ Attack</span><b id="attackStat">85</b></p>
+            <p><span>🛡️ Defense</span><b id="defenseStat">78</b></p>
+            <p><span>❤️ HP</span><b id="hpStat">120</b></p>
+            <p><span>⭐ Wisdom</span><b id="wisdomStat">90</b></p>
+          </div>
+          <div class="pet-actions">
+            <button id="feedBtn" type="button">❤️<span>Feed</span></button>
+            <button id="trainBtn" type="button">🏋️<span>Train</span></button>
+            <button type="button">✪<span>Skill</span></button>
+            <button type="button">👕<span>Skin</span></button>
+          </div>
+          <div class="guardian-level">
+            <b>Level <span id="guardianLevel">12</span></b>
+            <div><i id="guardianXp" style="width: 64%"></i></div>
+            <small id="xpText">320 / 500 XP</small>
+            <button id="detailBtn" type="button">Detail</button>
+          </div>
+        </section>
+
+        <aside class="right-column">
+          <div class="panel leaderboard">
+            <h2>HIGH SCORE 👑</h2>
+            <div class="tabs">
+              <button class="active" id="classTab" type="button">All Forms</button>
+              <button id="schoolTab" type="button">My Form</button>
+            </div>
+            <ol id="leaderboardList"></ol>
+            <button class="battle-btn" id="battleBtn" type="button">
+              <b>Class Pet Battle ⚔️</b>
+              <small>Bertarung demi nama kelas!</small>
+            </button>
+          </div>
+        </aside>
+      </section>
+
+      <section class="pet-rail panel">
+        <header>
+          <h2>🐾 KOLEKSI PET KELAS</h2>
+          <span id="petCount">10 / 20</span>
+          <select id="sortPets">
+            <option>Sort: Level</option>
+            <option>Sort: Rarity</option>
+            <option>Sort: Attack</option>
+          </select>
+        </header>
+        <div class="pet-grid" id="petGrid"></div>
+      </section>
+
+      <footer class="bottom-status">
+        <div><span>🧾</span><b>Misi Harian</b><strong id="dailyText">3 / 5 selesai</strong></div>
+        <div><span>🔥</span><b>Streak</b><strong>6 hari</strong></div>
+        <div><span>🏅</span><b>Pencapaian</b><strong>12 / 30</strong></div>
+        <button id="giftBtn" type="button"><span>🎁</span><b>Hadiah Harian</b><strong id="timer">12:45:30</strong></button>
+      </footer>
+    </main>
+
+    <div class="modal hidden" id="quizModal" role="dialog" aria-modal="true" aria-labelledby="quizTitle">
+      <section class="quiz-card panel">
+        <button class="close-btn" id="closeQuiz" type="button" aria-label="Tutup">×</button>
+        <div class="quiz-head">
+          <span id="quizMode">Classic Quiz</span>
+          <b id="quizProgress">1 / 5</b>
+        </div>
+        <h2 id="quizTitle">Soalan Sejarah</h2>
+        <p id="questionText"></p>
+        <div class="answer-grid" id="answerGrid"></div>
+        <div class="quiz-actions">
+          <button id="nextBtn" type="button" disabled>Next</button>
+        </div>
+        <p class="feedback" id="feedback"></p>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
